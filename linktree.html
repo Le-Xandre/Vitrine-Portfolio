@@ -5,17 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="MyLogoTube3.png">
+<!-- SEO -->
+<meta name="author" content="Alexandre Coté - HellXandre">
+<meta name="description" content="Alexandre Coté, alias HellXandre et Lexandre. Portfolio personnel regroupant illustrations, graphisme, photographie, créations numériques, musique et projets artistiques.">
 
-    <!-- Open Graph pour les aperçus de lien -->
-    <meta property="og:title" content="HellXandre • Portfolio">
-    <meta property="og:description" content="interface poétique en ligne">
-    <meta property="og:image" content="miniature 2.png">
-    <meta property="og:url" content="miniature 2.png">
-    <meta property="og:type" content="website">
+<link rel="canonical"
+href="https://le-xandre.github.io/Vitrine-Portfolio/linktree.html">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Alexandre Coté | HellXandre - Portfolio">
+<meta property="og:description" content="Découvrez l'univers créatif d'Alexandre Coté : illustration, graphisme, photographie, musique et expérimentations numériques.">
+<meta property="og:image" content="https://le-xandre.github.io/Vitrine-Portfolio/miniature%202.png">
+<meta property="og:url" content="https://le-xandre.github.io/Vitrine-Portfolio/linktree.html">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="HellXandre">
 
     <title>HellXandre • Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
+<!-- Identité numérique HellXandre / Alexandre Coté -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+
+  "url": "https://le-xandre.github.io/Vitrine-Portfolio/linktree.html",
+
+  "mainEntity": {
+    "@type": "Person",
+
+    "@id": "https://le-xandre.github.io/Vitrine-Portfolio/linktree.html#alexandre-cote",
+
+    "name": "Alexandre Coté",
+
+    "alternateName": [
+      "Alexandre Coté",
+      "HellXandre",
+      "Hellxandre",
+      "hellxandre35",
+      "Lexandre",
+      "Le Xandre",
+      "Le-Xandre"
+    ],
+
+    "description": "Alexandre Coté, connu sous les pseudonymes HellXandre et Lexandre. Créateur indépendant explorant l'illustration, le graphisme, la photographie, la création numérique et la musique.",
+
+    "jobTitle": [
+      "Artiste",
+      "Illustrateur",
+      "Designer graphique"
+    ],
+
+    "url": "https://mon-portfolio-s5cu.vercel.app/",
+
+    "image": "https://le-xandre.github.io/Vitrine-Portfolio/MyLogoTube.png",
+
+    "sameAs": [
+      "https://mon-portfolio-s5cu.vercel.app/",
+      "https://le-xandre.github.io/Vitrine-Portfolio/",
+      "https://www.youtube.com/@HellXandre",
+      "https://www.linkedin.com/in/lexandre/",
+      "https://github.com/Le-Xandre",
+      "https://www.instagram.com/hellxandre35/",
+      "https://www.instagram.com/hellxandre/",
+    "https://www.facebook.com/Hellxandre/",
+      "https://www.facebook.com/Hellxandre35/",
+      "https://www.flickr.com/people/lexandre/"
+    ],
+
+    "knowsAbout": [
+      "Illustration",
+      "Design graphique",
+      "Photographie",
+      "Création numérique",
+      "Création musicale",
+      "Art numérique",
+      "Culture artistique"
+    ]
+  }
+}
+</script>
+
+
+    
     <style>
         body, html {
             margin: 0;
@@ -55,6 +127,120 @@
   box-sizing: border-box;
         }
 
+        /* Bouton d'identité */
+.identity-trigger {
+    background: none;
+    border: none;
+    color: rgba(200, 190, 255, 0.8);
+    font-family: inherit;
+    font-size: 0.7rem;
+    cursor: pointer;
+    margin: 4px 0 10px;
+    transition: 0.4s ease;
+}
+
+.identity-trigger:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #69b1ff;
+}
+
+/* Fond du popup */
+.identity-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(7px);
+
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+/* Ne pas afficher lorsqu'il est fermé */
+.identity-popup[hidden] {
+    display: none;
+}
+
+/* Carte */
+.identity-card {
+    position: relative;
+    width: 85%;
+    max-width: 380px;
+
+    padding: 28px;
+    box-sizing: border-box;
+
+    background: rgba(35, 35, 45, 0.92);
+    border: 1px solid rgba(180, 150, 255, 0.4);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 20px rgba(105, 177, 255, 0.25),
+        0 0 35px rgba(255, 105, 180, 0.15);
+
+    backdrop-filter: blur(15px);
+
+    transform: translateY(15px);
+    transition: transform 0.35s ease;
+}
+
+.identity-popup.visible {
+    opacity: 1;
+}
+
+.identity-popup.visible .identity-card {
+    transform: translateY(0);
+}
+
+.identity-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 5px;
+}
+
+.identity-card p {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    opacity: 0.85;
+}
+
+.identity-alias {
+    color: #acdbff;
+}
+
+.identity-card hr {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 15px 0;
+}
+
+.identity-card a {
+    display: inline-block;
+    color: #acdbff;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.identity-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.identity-close:hover {
+    color: #ff69b4;
+}
+        
         .avatar {
             width: 450px;
             height: 450px;
@@ -480,7 +666,59 @@ font-size: 0.85rem;
             <img class="avatar" src="https://le-xandre.github.io/Vitrine-Portfolio/MyLogoTube.png" alt="Avatar">
             </div>
             <h1>@~HellXandre</h1>
+<!-- Bouton d'identité -->
+<button id="identityToggle"
+        class="identity-trigger"
+        aria-label="Découvrir Alexandre Coté"
+        aria-expanded="false">
+    ✧ Qui se cache derrière HellXandre ?
+</button>
 
+<!-- Fenêtre d'identité -->
+<div id="identityPopup"
+     class="identity-popup"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="identityTitle"
+     hidden>
+
+    <div class="identity-card">
+
+        <button id="identityClose"
+                class="identity-close"
+                aria-label="Fermer">
+            ✕
+        </button>
+
+        <h2 id="identityTitle">
+            Alexandre Coté
+        </h2>
+
+        <p class="identity-alias">
+            HellXandre · Lexandre · Le-Xandre
+        </p>
+
+        <hr>
+
+        <p>
+            Univers créatif personnel d'Alexandre Coté,
+            également connu sous les pseudonymes HellXandre,
+            Lexandre et Le-Xandre.
+        </p>
+
+        <p>
+            Illustration, graphisme, photographie,
+            création musicale et expérimentations numériques.
+        </p>
+
+        <a href="https://mon-portfolio-s5cu.vercel.app/"
+           target="_blank">
+            Découvrir mon univers créatif →
+        </a>
+
+    </div>
+</div>
+    
     <div class="container" style="opacity: 0.8;">
               <button id="burgerToggle" class="burger-menu" aria-label="Menu">&#9776;</button> <!-- ☰ -->
             
@@ -943,6 +1181,50 @@ font-size: 0.85rem;
     burgerToggle.addEventListener("click", () => {
         linkList.classList.toggle("active");
     });
+});
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+    const toggle = document.getElementById("identityToggle");
+    const popup = document.getElementById("identityPopup");
+    const close = document.getElementById("identityClose");
+
+    function openPopup() {
+        popup.hidden = false;
+
+        requestAnimationFrame(() => {
+            popup.classList.add("visible");
+        });
+
+        toggle.setAttribute("aria-expanded", "true");
+        close.focus();
+    }
+
+    function closePopup() {
+        popup.classList.remove("visible");
+
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+
+        setTimeout(() => {
+            popup.hidden = true;
+        }, 350);
+    }
+
+    toggle.addEventListener("click", openPopup);
+    close.addEventListener("click", closePopup);
+
+    popup.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !popup.hidden) {
+            closePopup();
+        }
+    });
+
 });
     </script>
 </body>
